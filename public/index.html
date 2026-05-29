@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LILA BLACK Player Behavior Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>LILA BLACK Player Behavior Explorer</h1>
+        <p id="status">Loading production match telemetry...</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <main class="shell">
+      <aside class="controls">
+        <section>
+          <h2>Filters</h2>
+          <label>Map<select id="mapFilter"></select></label>
+          <label>Date<select id="dateFilter"></select></label>
+          <label>Match<select id="matchFilter"></select></label>
+        </section>
+
+        <section>
+          <h2>Playback</h2>
+          <div class="playrow">
+            <button id="playButton" type="button">Play</button>
+            <button id="resetButton" type="button">Reset</button>
+            <select id="speedFilter" title="Playback speed">
+              <option value="1">1x</option>
+              <option value="4" selected>4x</option>
+              <option value="12">12x</option>
+              <option value="30">30x</option>
+            </select>
+          </div>
+          <input id="timeline" type="range" min="0" max="1" value="0" step="1">
+          <div class="timebar">
+            <span id="timeLabel">00:00</span>
+            <span id="durationLabel">00:00</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Layers</h2>
+          <label>Heatmap
+            <select id="heatFilter">
+              <option value="off">Off</option>
+              <option value="traffic">High traffic</option>
+              <option value="kills">Kill zones</option>
+              <option value="deaths">Death zones</option>
+              <option value="loot">Loot pickups</option>
+              <option value="storm">Storm deaths</option>
+            </select>
+          </label>
+          <label class="check"><input id="pathsToggle" type="checkbox" checked> Journeys</label>
+          <label class="check"><input id="markersToggle" type="checkbox" checked> Event markers</label>
+          <label class="check"><input id="humansToggle" type="checkbox" checked> Humans</label>
+          <label class="check"><input id="botsToggle" type="checkbox" checked> Bots</label>
+        </section>
+
+        <section>
+          <h2>Legend</h2>
+          <div class="legend">
+            <span><b class="line human"></b>Human path</span>
+            <span><b class="line bot"></b>Bot path</span>
+            <span><b class="dot kill"></b>Kill</span>
+            <span><b class="dot death"></b>Death</span>
+            <span><b class="dot loot"></b>Loot</span>
+            <span><b class="dot storm"></b>Storm</span>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage">
+        <div class="mapwrap" id="mapWrap">
+          <div class="maphud" id="mapHud"></div>
+          <img id="minimap" alt="Selected level minimap">
+          <canvas id="heatCanvas" width="1024" height="1024"></canvas>
+          <canvas id="drawCanvas" width="1024" height="1024"></canvas>
+          <div class="mapempty" id="mapEmpty"></div>
+        </div>
+      </section>
+
+      <aside class="details">
+        <section>
+          <h2>Selection</h2>
+          <div id="selection"></div>
+          <div id="eventInspector"></div>
+        </section>
+        <section>
+          <h2>Insights</h2>
+          <div id="insights"></div>
+        </section>
+        <section>
+          <h2>Hotspots</h2>
+          <div id="hotspots"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
