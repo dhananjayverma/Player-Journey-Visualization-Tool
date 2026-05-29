@@ -8,9 +8,9 @@ The tool converts the provided extensionless parquet telemetry files into a stat
 
 Deploy the `public/` folder with the included Netlify or Vercel config, then place the hosted URL here before submission:
 
-```text
-Hosted URL: <a href="https://verdant-valkyrie-148728.netlify.app/">live link here </a>
-```
+
+## Hosted URL: <a href="https://verdant-valkyrie-148728.netlify.app/">live link here </a>
+
 
 ## Tech Stack
 
