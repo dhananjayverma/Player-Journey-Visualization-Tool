@@ -26,7 +26,7 @@ I chose a static architecture because the dataset is small enough for client-sid
 ```bash
 npm install
 python3 -m venv .venv
-.venv/bin/pip install pyarrow pandas
+.venv/bin/pip install -r requirements.txt
 npm run preprocess
 npm run check
 npm start
@@ -81,7 +81,7 @@ This is a static site. Run preprocessing first, then deploy `public/`.
 Netlify:
 
 - `netlify.toml` is included.
-- Build command: `npm run preprocess`
+- Build command: `python3 -m pip install -r requirements.txt && npm run preprocess`
 - Publish directory: `public`
 
 Vercel:

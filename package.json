@@ -4,7 +4,9 @@
   "description": "Static browser tool for exploring LILA BLACK player event data.",
   "main": "public/app.js",
   "scripts": {
-    "preprocess": ".venv/bin/python scripts/preprocess.py",
+    "preprocess": "python3 scripts/preprocess.py",
+    "preprocess:venv": ".venv/bin/python scripts/preprocess.py",
+    "build": "npm run check",
     "start": "node scripts/serve.js",
     "check": "node scripts/check-data.js"
   },
