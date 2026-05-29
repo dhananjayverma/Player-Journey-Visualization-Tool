@@ -1,1 +1,1 @@
-pyarrow
+pyarrow>=15,<25

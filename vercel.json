@@ -1,4 +1,4 @@
 {
-  "buildCommand": "npm run preprocess",
+  "buildCommand": "npm run check",
   "outputDirectory": "public"
 }

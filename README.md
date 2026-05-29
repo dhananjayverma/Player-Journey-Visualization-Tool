@@ -16,7 +16,7 @@ Hosted URL: <paste deployed link>
 
 - Frontend: plain HTML, CSS, and JavaScript
 - Rendering: stacked minimap image plus two HTML canvas layers
-- Data pipeline: Python with `pyarrow` and `pandas`
+- Data pipeline: Python with `pyarrow`
 - Hosting: static site, deployable to Netlify, Vercel, GitHub Pages, or any static file host
 
 I chose a static architecture because the dataset is small enough for client-side filtering after preprocessing, and it makes the final tool easy for a level designer to open without a backend service.
@@ -27,7 +27,7 @@ I chose a static architecture because the dataset is small enough for client-sid
 npm install
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-npm run preprocess
+npm run preprocess:venv
 npm run check
 npm start
 ```
@@ -68,7 +68,7 @@ PORT=5174 npm start
 
 ## Generated Files
 
-Run `npm run preprocess` to create:
+Run `npm run preprocess:venv` locally to create:
 
 - `public/data/events.json`: normalized event rows with minimap pixel coordinates.
 - `public/data/summary.json`: match metadata, map stats, event counts, hotspots, and insights.
@@ -76,21 +76,21 @@ Run `npm run preprocess` to create:
 
 ## Deployment
 
-This is a static site. Run preprocessing first, then deploy `public/`.
+This is a static site. The generated `public/data` and `public/minimaps` files are included in the repo, so hosted builds only need to validate them and publish `public/`.
 
 Netlify:
 
 - `netlify.toml` is included.
-- Build command: `python3 -m pip install -r requirements.txt && npm run preprocess`
+- Build command: `npm run check`
 - Publish directory: `public`
 
 Vercel:
 
 - `vercel.json` is included.
-- Build command: `npm run preprocess`
+- Build command: `npm run check`
 - Output directory: `public`
 
-No server runtime is needed after preprocessing.
+No server runtime or Python virtualenv is needed on the hosting provider.
 
 ## Documentation
 
